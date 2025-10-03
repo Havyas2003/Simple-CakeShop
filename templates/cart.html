@@ -1,0 +1,23 @@
+
+{% extends "base.html" %}
+{% block content %}
+<h2>My Cart</h2>
+{% if items %}
+<table class="table table-striped">
+  <tr><th>Cake</th><th>Price</th><th>Quantity</th><th>Subtotal</th><th>Action</th></tr>
+  {% for item in items %}
+  <tr>
+    <td>{{ item.cake.name }}</td>
+    <td>₹ {{ item.cake.price }}</td>
+    <td>{{ item.quantity }}</td>
+    <td>₹ {{ item.subtotal }}</td>
+    <td><a href="{{ url_for('remove_from_cart', item_id=item.id) }}" class="btn btn-danger btn-sm">Remove</a></td>
+  </tr>
+  {% endfor %}
+</table>
+<h4>Total: ₹ {{ total }}</h4>
+<a href="{{ url_for('checkout') }}" class="btn btn-success">Checkout</a>
+{% else %}
+<p>Your cart is empty.</p>
+{% endif %}
+{% endblock %}

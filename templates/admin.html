@@ -1,0 +1,39 @@
+
+{% extends "base.html" %}
+{% block content %}
+<h2>Admin Panel</h2>
+<a class="btn btn-success mb-3" href="{{ url_for('add_cake') }}">Add Cake</a>
+<table class="table table-bordered">
+  <tr><th>ID</th><th>Name</th><th>Price</th><th>Action</th></tr>
+  {% for cake in cakes %}
+  <tr>
+    <td>{{ cake.id }}</td>
+    <td>{{ cake.name }}</td>
+    <td>{{ cake.price }}</td>
+    <td><a href="{{ url_for('delete_cake', cake_id=cake.id) }}" class="btn btn-danger btn-sm">Delete</a></td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}
+
+
+<h3 class="mt-4">Orders</h3>
+<table class="table table-bordered">
+  <tr><th>Order ID</th><th>Customer</th><th>Total</th><th>Status</th><th>Date</th><th>Details</th></tr>
+  {% for order in orders %}
+  <tr>
+    <td>{{ order.id }}</td>
+    <td>{{ order.user.username }}</td>
+    <td>₹ {{ order.total }}</td>
+    <td>{{ order.status }}</td>
+    <td>{{ order.order_date }}</td>
+    <td>
+      <ul>
+      {% for item in order.items %}
+        <li>{{ item.cake.name }} — {{ item.quantity }} × ₹{{ item.price }}</li>
+      {% endfor %}
+      </ul>
+    </td>
+  </tr>
+  {% endfor %}
+</table>

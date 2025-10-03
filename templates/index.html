@@ -1,0 +1,24 @@
+
+{% extends "base.html" %}
+{% block content %}
+<h2>Our Cakes</h2>
+<div class="row">
+  {% for cake in cakes %}
+  <div class="col-md-3 mb-3">
+    <div class="card">
+      {% if cake.image %}
+      <img src="{{ url_for('static', filename='uploads/' + cake.image) }}" class="card-img-top" alt="cake">
+      {% endif %}
+      <div class="card-body">
+        <h5 class="card-title">{{ cake.name }}</h5>
+        <p class="card-text">₹ {{ cake.price }}</p>
+        <p>{{ cake.description }}</p>
+        {% if session.get('username') %}
+          <a href="{{ url_for('add_to_cart', cake_id=cake.id) }}" class="btn btn-primary">Add to Cart</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}
